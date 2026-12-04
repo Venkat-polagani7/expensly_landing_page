@@ -231,8 +231,70 @@ footer {
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cta-full {
+  display: none;
+}
+
+.cta-short {
+  display: inline;
+}
+
+@media (max-width: 639px) {
+  .nav-inner {
+    gap: 10px;
+    min-height: 64px;
+  }
+
+  .brand {
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .brand-tag {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .nav-cta {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 0.82rem;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+  }
+}
+
+@media (max-width: 350px) {
+  .brand-tag {
+    display: none;
+  }
 }
 
 .btn-primary {
@@ -1525,6 +1587,14 @@ footer {
 @media (min-width: 640px) {
   .hide-sm {
     display: inline-flex;
+  }
+
+  .cta-short {
+    display: none;
+  }
+
+  .cta-full {
+    display: inline;
   }
 
   .bento-grid {
