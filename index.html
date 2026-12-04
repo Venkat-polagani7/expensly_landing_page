@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kake — Mindful Kakeibo Expense Tracker &amp; AI Money Companion for Android</title>
+  <meta name="description" content="Track bank &amp; UPI SMS expenses automatically on-device, scan receipts, ask your private AI co-pilot in English, Hindi or Telugu, and stay calm with Kakeibo budgeting on Android." />
+  <meta name="theme-color" content="#8FA88B" />
+
+  <!-- Open Graph / Instagram / WhatsApp / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kake — Mindful Kakeibo Expense Tracker for Android" />
+  <meta property="og:description" content="Zero-effort on-device SMS expense tracking, smart receipt scanner, Ask Kake AI, and AES-256 privacy. Built for calm clarity with your money." />
+  <meta property="og:image" content="./assets/kake-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kake — Mindful Expense &amp; Budget Companion" />
+  <meta name="twitter:description" content="On-device SMS expense tracking, smart receipt audit &amp; Ask Kake AI for Android." />
+
+  <link rel="icon" type="image/png" href="./assets/kake-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/kake-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Ambient Washi Paper Wash -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="wash wash-1"></div>
+    <div class="wash wash-2"></div>
+    <div class="wash wash-3"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Kake Home">
+        <img src="./assets/kake-logo.png" alt="Kake app icon" class="brand-logo" width="40" height="40" />
+        <div class="brand-wordmark">
+          <span class="brand-name">Kake</span>
+          <span class="brand-tag">家計簿 · MINDFUL LEDGER</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#ask-kake">Ask Kake AI</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost hide-sm" id="openShareBtn" aria-haspopup="dialog">
+          Share Link
+        </button>
+        <a
+          href="https://play.google.com/store/apps/details?id=com.expensly.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary nav-cta"
+        >
+          Get Android App
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="container mobile-drawer-links" aria-label="Mobile navigation">
+        <a href="#features">Features</a>
+        <a href="#ask-kake">Ask Kake AI</a>
+        <a href="#privacy">Privacy &amp; Encryption</a>
+        <a href="#faq">Frequently Asked Questions</a>
+        <button type="button" class="drawer-share-btn" id="mobileShareBtn">
+          Copy Instagram Bio Link
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="pill-badge">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Available on Android &middot; 100% Privacy-First</span>
+          </div>
+
+          <h1>
+            Quiet clarity for every rupee you spend.
+          </h1>
+
+          <p class="hero-lead">
+            Inspired by the Japanese art of <strong>Kakeibo</strong>, Kake automatically captures bank &amp; UPI SMS alerts on your phone, audits paper receipts in seconds, and turns spending habits into calm, mindful insight.
+          </p>
+
+          <div class="hero-cta-group">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.expensly.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="play-badge-btn"
+              aria-label="Get Kake on Google Play for Android"
+            >
+              <svg class="play-triangle" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.6 2.3C3.2 2.7 3 3.3 3 4v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1.1z"/>
+                <path fill="#34A853" d="M15.7 15.8l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z"/>
+                <path fill="#FBBC04" d="M15.8 15.7L12.7 12.6 3.6 21.7c.4.4 1 .4 1.7 0l10.5-6z"/>
+                <path fill="#EA4335" d="M15.8 8.3L5.3 2.3c-.7-.4-1.3-.3-1.7.1l9.1 9.1 3.1-3.2z"/>
+              </svg>
+              <span class="play-badge-text">
+                <small>GET IT ON</small>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+
+            <a href="#ask-kake" class="btn-secondary">
+              Try Interactive Preview
+            </a>
+          </div>
+
+          <ul class="hero-trust-row" aria-label="Core privacy promises">
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+              Zero-ads, zero data selling
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+              AES-256 encrypted ledger
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+              Works offline first
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Android Phone Simulator -->
+        <div class="hero-stage" data-reveal>
+          <div class="floating-chip chip-sms" aria-hidden="true">
+            <img src="./assets/icons/food.png" alt="" width="28" height="28" />
+            <div>
+              <strong>UPI Auto-Logged</strong>
+              <span>Swiggy &middot; &#8377;348</span>
+            </div>
+          </div>
+
+          <div class="floating-chip chip-score" aria-hidden="true">
+            <span class="score-dot">84</span>
+            <div>
+              <strong>Financial Health</strong>
+              <span>Calm &amp; On Track</span>
+            </div>
+          </div>
+
+          <div class="phone-frame" role="region" aria-label="Interactive Kake app preview">
+            <div class="phone-speaker" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <!-- Screen Switcher Tabs -->
+              <div class="sim-tabs" role="tablist" aria-label="Preview screens">
+                <button type="button" class="sim-tab is-active" role="tab" aria-selected="true" data-sim-tab="ledger">
+                  Ledger
+                </button>
+                <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim-tab="ai">
+                  Ask Kake
+                </button>
+                <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim-tab="budget">
+                  Kakeibo
+                </button>
+              </div>
+
+              <!-- View 1: Ledger -->
+              <div class="sim-panel is-active" data-sim-panel="ledger">
+                <div class="sim-header">
+                  <div>
+                    <span class="sim-kicker">THIS MONTH</span>
+                    <h2>&#8377;24,680</h2>
+                  </div>
+                  <span class="sim-pill-good">+12% saved</span>
+                </div>
+
+                <div class="sim-category-strip">
+                  <div class="sim-mini-card">
+                    <img src="./assets/icons/food.png" alt="" width="24" height="24" />
+                    <span>Food</span>
+                    <strong>&#8377;6,420</strong>
+                  </div>
+                  <div class="sim-mini-card">
+                    <img src="./assets/icons/groceries_basket.png" alt="" width="24" height="24" />
+                    <span>Groceries</span>
+                    <strong>&#8377;5,190</strong>
+                  </div>
+                  <div class="sim-mini-card">
+                    <img src="./assets/icons/travel.png" alt="" width="24" height="24" />
+                    <span>Travel</span>
+                    <strong>&#8377;3,140</strong>
+                  </div>
+                </div>
+
+                <p class="sim-section-title">RECENT AUTO-DETECTED</p>
+                <ul class="sim-tx-list">
+                  <li>
+                    <img src="./assets/icons/food.png" alt="" width="34" height="34" />
+                    <div class="sim-tx-meta">
+                      <strong>Swiggy Instamart</strong>
+                      <span>Groceries &middot; SMS Verified</span>
+                    </div>
+                    <span class="sim-tx-amt">-&#8377;482</span>
+                  </li>
+                  <li>
+                    <img src="./assets/icons/subscriptions.png" alt="" width="34" height="34" />
+                    <div class="sim-tx-meta">
+                      <strong>Spotify Duo</strong>
+                      <span>Subscriptions &middot; Recurring</span>
+                    </div>
+                    <span class="sim-tx-amt">-&#8377;149</span>
+                  </li>
+                  <li>
+                    <img src="./assets/icons/investments.png" alt="" width="34" height="34" />
+                    <div class="sim-tx-meta">
+                      <strong>Nifty 50 SIP</strong>
+                      <span>Investments &middot; Auto-Debit</span>
+                    </div>
+                    <span class="sim-tx-amt">-&#8377;5,000</span>
+                  </li>
+                  <li>
+                    <img src="./assets/icons/wallet_3dicons.png" alt="" width="34" height="34" />
+                    <div class="sim-tx-meta">
+                      <strong>Monthly Salary</strong>
+                      <span>Income &middot; Lockscreen Hidden</span>
+                    </div>
+                    <span class="sim-tx-amt is-income">+&#8377;85,000</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- View 2: Ask Kake -->
+              <div class="sim-panel" data-sim-panel="ai" hidden>
+                <div class="sim-ai-header">
+                  <div class="sim-bird-avatar" aria-hidden="true">K</div>
+                  <div>
+                    <strong>Ask Kake Co-Pilot</strong>
+                    <span>EN &middot; HI &middot; TE &middot; Math Verified</span>
+                  </div>
+                </div>
+
+                <div class="sim-chat-thread" id="simChatThread">
+                  <div class="sim-bubble is-user" id="simUserQuery">
+                    How much did I spend on Swiggy last month?
+                  </div>
+                  <div class="sim-bubble is-bot" id="simBotReply">
+                    <p>You spent <strong>&#8377;4,840</strong> across 11 orders on Swiggy last month &mdash; 18% less than the month before.</p>
+                    <div class="sim-fact-badge">Exact Ledger Calculation &middot; 11 txns</div>
+                  </div>
+                </div>
+
+                <div class="sim-prompt-chips">
+                  <button type="button" class="sim-chip is-selected" data-prompt-index="0">Swiggy spend?</button>
+                  <button type="button" class="sim-chip" data-prompt-index="1">Add &#8377;180 Coffee</button>
+                  <button type="button" class="sim-chip" data-prompt-index="2">&#3125;&#3135;&#3110;&#3135;&#3128;&#3135;&#3074;&#3108; &middot; Health?</button>
+                </div>
+              </div>
+
+              <!-- View 3: Kakeibo & Receipt -->
+              <div class="sim-panel" data-sim-panel="budget" hidden>
+                <div class="sim-kakeibo-card">
+                  <div class="sim-kakeibo-top">
+                    <span>KAKEIBO HEALTH</span>
+                    <span class="gold-tag">84 / 100</span>
+                  </div>
+                  <h3>Strong &amp; Intentional</h3>
+                  <p>Surplus goal of &#8377;18,000 is 92% on track with 6 days remaining.</p>
+                </div>
+
+                <div class="sim-budget-bars">
+                  <div class="sim-bar-item">
+                    <div class="sim-bar-head"><span>Dining &amp; Cafes</span><span>&#8377;4,120 / &#8377;6,000</span></div>
+                    <div class="sim-track"><span style="width: 68%"></span></div>
+                  </div>
+                  <div class="sim-bar-item">
+                    <div class="sim-bar-head"><span>Groceries</span><span>&#8377;5,190 / &#8377;6,500</span></div>
+                    <div class="sim-track"><span style="width: 80%" class="is-warm"></span></div>
+                  </div>
+                  <div class="sim-bar-item">
+                    <div class="sim-bar-head"><span>Subscriptions</span><span>&#8377;1,240 / &#8377;1,500</span></div>
+                    <div class="sim-track"><span style="width: 82%"></span></div>
+                  </div>
+                </div>
+
+                <div class="sim-receipt-banner">
+                  <img src="./assets/icons/bills.png" alt="" width="28" height="28" />
+                  <div>
+                    <strong>Spatial Receipt OCR</strong>
+                    <span>Tax + Subtotal Verified &middot; Temp image auto-purged</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Icons Marquee / Showcase -->
+    <section class="category-strip-section" aria-label="Tracked spending categories">
+      <div class="container">
+        <div class="strip-card" data-reveal>
+          <p class="strip-label">EVERY RUPEE ORGANIZED AUTOMATICALLY</p>
+          <div class="icons-row">
+            <div class="icon-chip"><img src="./assets/icons/food.png" alt="" width="30" height="30" /><span>Food</span></div>
+            <div class="icon-chip"><img src="./assets/icons/groceries_basket.png" alt="" width="30" height="30" /><span>Groceries</span></div>
+            <div class="icon-chip"><img src="./assets/icons/travel.png" alt="" width="30" height="30" /><span>Travel</span></div>
+            <div class="icon-chip"><img src="./assets/icons/shopping.png" alt="" width="30" height="30" /><span>Shopping</span></div>
+            <div class="icon-chip"><img src="./assets/icons/bills.png" alt="" width="30" height="30" /><span>Bills</span></div>
+            <div class="icon-chip"><img src="./assets/icons/subscriptions.png" alt="" width="30" height="30" /><span>Subscriptions</span></div>
+            <div class="icon-chip"><img src="./assets/icons/investments.png" alt="" width="30" height="30" /><span>Investments</span></div>
+            <div class="icon-chip"><img src="./assets/icons/wallet_3dicons.png" alt="" width="30" height="30" /><span>Income</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <span class="eyebrow">DESIGNED FOR REAL LIFE IN INDIA</span>
+          <h2>Powerful automation that respects your attention.</h2>
+          <p>No bloated banking logins, no spammy loan popups, and zero manual spreadsheet pain.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide" data-reveal>
+            <div class="bento-badge">TWO-GATE ON-DEVICE FILTER</div>
+            <h3>Instant SMS Expense Tracking</h3>
+            <p>
+              Kake checks incoming SMS locally on Android against bank, UPI, and card sender gates &mdash; dropping OTPs, promos, and personal messages before parsing amount, merchant, and category.
+            </p>
+            <div class="mini-highlights">
+              <span>Indian Banks &amp; UPI</span>
+              <span>OTPs Ignored</span>
+              <span>Refunds &amp; Income</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon-wrap">
+              <img src="./assets/icons/bills.png" alt="" width="34" height="34" />
+            </div>
+            <h3>Math-Audited Receipt Scanner</h3>
+            <p>
+              Snap a crumpled restaurant bill or upload from gallery. Kake extracts merchant, subtotal, CGST/SGST, and grand total &mdash; then immediately deletes temporary image copies.
+            </p>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon-wrap">
+              <img src="./assets/icons/subscriptions.png" alt="" width="34" height="34" />
+            </div>
+            <h3>Recurring &amp; Subscriptions</h3>
+            <p>
+              Spot silent monthly auto-debits before renewal day. Track OTT plans, SIPs, broadband, and recurring memberships in one calm view.
+            </p>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon-wrap">
+              <img src="./assets/icons/wallet_3dicons.png" alt="" width="34" height="34" />
+            </div>
+            <h3>Mindful Kakeibo Budgets</h3>
+            <p>
+              Set monthly category limits with gentle 80% and 100% check-ins, Financial Health Score pillars, and a rhythm that encourages awareness over guilt.
+            </p>
+          </article>
+
+          <article class="bento-card bento-sage" data-reveal>
+            <div class="bento-badge">CLEAN STATEMENTS</div>
+            <h3>One-Tap Monthly PDF &amp; CSV Reports</h3>
+            <p>
+              Export crisp multi-month visual PDF reports with category donut charts, monthly comparisons, and formula-safe CSV sheets whenever you need them for tax filing or reimbursement.
+            </p>
+            <div class="mini-highlights">
+              <span>PDF Donut Charts</span>
+              <span>CSV Export</span>
+              <span>Custom Categories</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ask Kake AI Spotlight -->
+    <section class="section ask-kake-section" id="ask-kake">
+      <div class="container ask-grid">
+        <div class="ask-copy" data-reveal>
+          <span class="eyebrow">CONVERSATIONAL CO-PILOT</span>
+          <h2>Talk to your ledger in English, &#2361;&#2367;&#2344;&#2381;&#2342;&#2368;, or &#3108;&#3142;&#3122;&#3137;&#3095;&#3137;.</h2>
+          <p>
+            Need to log a cash tea fast, check how much went to groceries over the weekend, or fix a transaction? Simply ask Kake or speak naturally.
+          </p>
+
+          <ul class="ask-capabilities">
+            <li>
+              <strong>Zero-Hallucination Math:</strong> Totals, date ranges, and merchant counts are calculated deterministically across 100% of your local ledger.
+            </li>
+            <li>
+              <strong>Instant Expense Logging:</strong> Say <em>&ldquo;Spent &#8377;250 at Third Wave Coffee today&rdquo;</em> to add, update, or delete entries conversationally.
+            </li>
+            <li>
+              <strong>PII Scrubbed Outbound:</strong> Phone numbers, emails, UPI handles, and masked card/account references are stripped before any cloud AI call.
+            </li>
+          </ul>
+        </div>
+
+        <div class="ask-demo-card" data-reveal>
+          <div class="ask-demo-head">
+            <span>TAP A PROMPT TO PREVIEW ASK KAKE</span>
+          </div>
+          <div class="demo-query-list" role="group" aria-label="Sample Ask Kake queries">
+            <button type="button" class="demo-btn is-active" data-demo="0">
+              <span>&ldquo;What was my highest Food expense in November?&rdquo;</span>
+            </button>
+            <button type="button" class="demo-btn" data-demo="1">
+              <span>&ldquo;Add &#8377;420 for cab to airport under Travel&rdquo;</span>
+            </button>
+            <button type="button" class="demo-btn" data-demo="2">
+              <span>&ldquo;Compare my weekend vs weekday spending&rdquo;</span>
+            </button>
+            <button type="button" class="demo-btn" data-demo="3">
+              <span>&ldquo;&#2346;&#2367;&#2331;&#2354;&#2375; &#2350;&#2361;&#2368;&#2344;&#2375; groceries &#2346;&#2352; &#2325;&#2367;&#2340;&#2344;&#2366; &#2326;&#2352;&#2381;&#2330; &#2361;&#2369;&#2310;?&rdquo;</span>
+            </button>
+          </div>
+
+          <div class="demo-response-box" aria-live="polite" id="demoResponseBox">
+            <div class="demo-res-meta">KAKE ANSWER &middot; VERIFIED</div>
+            <p id="demoResponseText">
+              Your highest Food expense in November was <strong>&#8377;1,840 at Meghana Foods</strong> on 19 Nov. Total Food spend for November stands at <strong>&#8377;6,420</strong> across 18 transactions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Security Pillars -->
+    <section class="section privacy-section" id="privacy">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <span class="eyebrow">BUILT LIKE A VAULT</span>
+          <h2>Your financial life isn&rsquo;t our product.</h2>
+          <p>
+            Kake is engineered offline-first so your transactions live encrypted on your phone &mdash; with zero tracking SDKs, zero ad networks, and private-by-default alerts.
+          </p>
+        </div>
+
+        <div class="privacy-grid">
+          <div class="privacy-card" data-reveal>
+            <span class="privacy-num">01</span>
+            <h3>AES-256 Local Vault</h3>
+            <p>Expenses, budgets, learned merchant rules, and Ask Kake chat history are stored in AES-256 encrypted local boxes keyed inside Android Keystore.</p>
+          </div>
+          <div class="privacy-card" data-reveal>
+            <span class="privacy-num">02</span>
+            <h3>Private Lockscreen Alerts</h3>
+            <p>Income and budget notifications mask rupee amounts on your lockscreen by default, and morning/evening mindful check-ins use anonymous broadcast topics.</p>
+          </div>
+          <div class="privacy-card" data-reveal>
+            <span class="privacy-num">03</span>
+            <h3>Screen-Capture Shield &amp; Optional Sync</h3>
+            <p>Financial screens block OS task-switcher snapshots and screen capture, and optional Google cloud backup encrypts expense payloads with AES-256-GCM before upload.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-intro" data-reveal>
+          <span class="eyebrow">GOOD TO KNOW</span>
+          <h2>Common Questions</h2>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details open>
+            <summary>Does Kake read my personal texts or OTPs?</summary>
+            <p>
+              No. Kake uses a strict two-gate filter on Android: SMS messages from personal numbers are discarded immediately without reading, and OTP / verification codes / promotional alerts from bank senders are dropped locally. Nothing raw is ever uploaded.
+            </p>
+          </details>
+          <details>
+            <summary>Does it work if I prefer logging manually without SMS permission?</summary>
+            <p>
+              Yes. You can skip SMS permission anytime and log expenses manually, scan paper receipts, or use Ask Kake conversational commands like &ldquo;Add &#8377;150 for coffee&rdquo;.
+            </p>
+          </details>
+          <details>
+            <summary>Is Kake free to use?</summary>
+            <p>
+              Core automatic SMS tracking, manual &amp; conversational logging, receipt scanning, current &amp; prior month analytics, and mindful budgets are free. Kake Pro unlocks unlimited Ask Kake AI insights, unlimited historical PDF report exports, and extended analytics.
+            </p>
+          </details>
+          <details>
+            <summary>Which platforms are supported right now?</summary>
+            <p>
+              Kake is available right now on Android via Google Play.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="final-cta-card" data-reveal>
+          <img src="./assets/kake-logo.png" alt="Kake icon" class="cta-icon" width="64" height="64" />
+          <h2>Bring calm clarity to your finances today.</h2>
+          <p>Download Kake for Android on Google Play &mdash; private, fast, and thoughtfully crafted.</p>
+          <div class="final-cta-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.expensly.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="play-badge-btn"
+            >
+              <svg class="play-triangle" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.6 2.3C3.2 2.7 3 3.3 3 4v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1.1z"/>
+                <path fill="#34A853" d="M15.7 15.8l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z"/>
+                <path fill="#FBBC04" d="M15.8 15.7L12.7 12.6 3.6 21.7c.4.4 1 .4 1.7 0l10.5-6z"/>
+                <path fill="#EA4335" d="M15.8 8.3L5.3 2.3c-.7-.4-1.3-.3-1.7.1l9.1 9.1 3.1-3.2z"/>
+              </svg>
+              <span class="play-badge-text">
+                <small>GET IT ON</small>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+            <button type="button" class="btn-outline-light" id="footerShareBtn">
+              Copy Share Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/kake-logo.png" alt="" width="28" height="28" />
+        <span><strong>Kake</strong> &middot; Mindful Expense Tracker for Android</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.expensly.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="https://venkat-polagani7.github.io/expensly_privacy_policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="mailto:kake17@gmail.com">kake17@gmail.com</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="yearSpan">2026</span> Kake. Crafted with Kakeibo mindfulness.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom CTA (shows on small phones when scrolling past hero) -->
+  <div class="mobile-sticky-cta" id="mobileStickyCta" aria-hidden="true">
+    <div class="sticky-info">
+      <img src="./assets/kake-logo.png" alt="" width="34" height="34" />
+      <div>
+        <strong>Kake for Android</strong>
+        <span>Mindful Kakeibo Tracker</span>
+      </div>
+    </div>
+    <a
+      href="https://play.google.com/store/apps/details?id=com.expensly.app"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="sticky-btn"
+    >
+      Get App
+    </a>
+  </div>
+
+  <!-- Native Accessible Dialog for Sharing / Instagram Bio Publicity -->
+  <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareDialogTitle">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 id="shareDialogTitle">Share Kake</h3>
+        <button type="button" class="dialog-close" id="closeDialogBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <p class="dialog-sub">
+        Copy the direct Android Google Play Store link or share this landing page URL cleanly on Instagram Bio, Stories, or WhatsApp.
+      </p>
+
+      <label class="copy-label" for="playLinkInput">Google Play Store (Android)</label>
+      <div class="copy-row">
+        <input id="playLinkInput" type="text" readonly value="https://play.google.com/store/apps/details?id=com.expensly.app" />
+        <button type="button" class="copy-btn" data-copy-target="playLinkInput">Copy</button>
+      </div>
+
+      <label class="copy-label" for="pageLinkInput">Landing Page URL (Instagram Bio)</label>
+      <div class="copy-row">
+        <input id="pageLinkInput" type="text" readonly value="" />
+        <button type="button" class="copy-btn" data-copy-target="pageLinkInput">Copy</button>
+      </div>
+
+      <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
